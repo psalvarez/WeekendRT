@@ -1,0 +1,165 @@
+#pragma once
+#include <math.h>
+#include <stdlib.h>
+#include <iostream>
+
+class vec3
+{
+public:
+    vec3() {};
+    vec3(float E0, float E1, float E2)
+    {
+        E[0] = E0;
+        E[1] = E1;
+        E[2] = E2;
+    };
+
+    inline float x() { return E[0]; };
+    inline float y() { return E[1]; };
+    inline float z() { return E[2]; };
+    inline float r() { return E[0]; };
+    inline float g() { return E[1]; };
+    inline float b() { return E[2]; };
+
+    inline const vec3& operator+() const { return *this; }
+    inline vec3 operator-() const { return vec3(-E[0], -E[1], -E[2]); }
+    inline float operator[](int i) const { return E[i]; }
+    inline float& operator[](int i) { return E[i]; }
+
+    inline vec3& operator+=(const vec3& V2);
+    inline vec3& operator-=(const vec3& V2);
+    inline vec3& operator*=(const vec3& V2);
+    inline vec3& operator/=(const vec3& V2);
+    inline vec3& operator*=(const float F);
+    inline vec3& operator/=(const float F);
+
+    inline float length() const
+    {
+        return sqrt(E[0] * E[0] + E[1] * E[1] + E[2] * E[2]);
+    }
+
+    inline float squaredLength() const
+    {
+        return E[0] * E[0] + E[1] * E[1] + E[2] * E[2];
+    }
+
+    inline void makeUnitVector();
+
+    float E[3];
+};
+
+inline std::istream& operator>>(std::istream& is, vec3& In)
+{
+    is >> In.E[0] >> In.E[1] >> In.E[2];
+}
+
+inline std::ostream& operator<<(std::ostream& os, vec3& Out)
+{
+    os << Out.E[0] << Out.E[1] << Out.E[2];
+}
+
+inline void vec3::makeUnitVector()
+{
+    float K = 1.0 / length();
+    E[0] *= K;
+    E[1] *= K;
+    E[2] *= K;
+}
+
+inline vec3 operator+(const vec3& V1, const vec3& V2)
+{
+    return vec3(V1.E[0] + V2.E[0], V1.E[1] + V2.E[1], V1.E[2] + V2.E[2]);
+}
+
+inline vec3 operator-(const vec3& V1, const vec3& V2)
+{
+    return vec3(V1.E[0] - V2.E[0], V1.E[1] - V2.E[1], V1.E[2] - V2.E[2]);
+}
+
+inline vec3 operator*(const vec3& V1, const vec3& V2)
+{
+    return vec3(V1.E[0] * V2.E[0], V1.E[1] * V2.E[1], V1.E[2] * V2.E[2]);
+}
+
+inline vec3 operator/(const vec3& V1, const vec3& V2)
+{
+    return vec3(V1.E[0] / V2.E[0], V1.E[1] / V2.E[1], V1.E[2] / V2.E[2]);
+}
+
+inline vec3 operator*(float F, const vec3& V)
+{
+    return vec3(F * V.E[0], F * V.E[1], F * V.E[2]);
+}
+
+inline vec3 operator/(const vec3& V, float F)
+{
+    return vec3(V.E[0] / F, V.E[1] / F, V.E[2] / F);
+}
+
+inline float dot(const vec3& V1, const vec3& V2)
+{
+    return V1.E[0] * V2.E[0] + V1.E[1] * V2.E[1] + V1.E[2] * V2.E[2];
+}
+
+inline vec3 cross(const vec3& V1, const vec3& V2)
+{
+    return vec3(
+        (V1.E[1] * V2.E[2] - V1.E[2] * V2.E[1]),
+        (-V1.E[0] * V2.E[2] - V1.E[2] * V2.E[0]),
+        (V1.E[0] * V2.E[1] - V1.E[2] * V2.E[0])
+    );
+}
+
+inline vec3& vec3::operator+=(const vec3& V)
+{
+    E[0] += V.E[0];
+    E[1] += V.E[1];
+    E[2] += V.E[2];
+    return *this;
+}
+
+inline vec3& vec3::operator*=(const vec3& V)
+{
+    E[0] *= V.E[0];
+    E[1] *= V.E[1];
+    E[2] *= V.E[2];
+    return *this;
+}
+
+inline vec3& vec3::operator/=(const vec3& V)
+{
+    E[0] /= V.E[0];
+    E[1] /= V.E[1];
+    E[2] /= V.E[2];
+    return *this;
+}
+
+inline vec3& vec3::operator-=(const vec3& V)
+{
+    E[0] -= V.E[0];
+    E[1] -= V.E[1];
+    E[2] -= V.E[2];
+    return *this;
+}
+
+inline vec3& vec3::operator*=(const float K)
+{
+    E[0] *= K;
+    E[1] *= K;
+    E[2] *= K;
+    return *this;
+}
+
+inline vec3& vec3::operator/=(const float K)
+{
+    float F = 1.0 / K;
+    E[0] *= F;
+    E[1] *= F;
+    E[2] *= F;
+    return *this;
+}
+
+inline vec3 UnitVector(vec3 V)
+{
+    return V / V.length();
+}

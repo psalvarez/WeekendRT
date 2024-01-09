@@ -17,9 +17,6 @@ public:
     inline float x() { return E[0]; };
     inline float y() { return E[1]; };
     inline float z() { return E[2]; };
-    inline float r() { return E[0]; };
-    inline float g() { return E[1]; };
-    inline float b() { return E[2]; };
 
     inline const vec3& operator+() const { return *this; }
     inline vec3 operator-() const { return vec3(-E[0], -E[1], -E[2]); }

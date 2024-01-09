@@ -3,12 +3,10 @@
 #include "Hittable.h"
 #include "HittableList.h"
 #include "Sphere.h"
+#include "Color.h"
 
 #include <iostream>
 
-// TODO: should add the Color class, like in the book. At the moment it's just
-// an alias for vec3, but I get a feeling that it's going to bite me in the ass
-// at one point by extending it.
 vec3 rayColor(const Ray& R, const Hittable& World)
 {
     HitRecord Rec;
@@ -62,18 +60,16 @@ int main()
     std::cout << "P3\n" << ImageWidth << " " << ImageHeight << "\n255\n";
     for (int j = 0; j < ImageHeight; j++)
     {
+        std::clog << "\rScanlines remaining " << (ImageHeight - j) << " " << std::flush;
         for (int i = 0; i < ImageWidth; ++i)
         {
             vec3 PixelCenter = Pixel00Location + (i * PixelDeltaU) + (j * PixelDeltaV);
             vec3 RayDirection = PixelCenter - CameraOrigin;
             Ray R(CameraOrigin, RayDirection);
-            vec3 Col = rayColor(R, World);
-            //vec3 Col = vec3(PixelCoord.x(), PixelCoord.y(), 0.2);
-            int ir = static_cast<int>(255.999 * Col.r());
-            int ig = static_cast<int>(255.999 * Col.g());
-            int ib = static_cast<int>(255.999 * Col.b());
 
-            std::cout << ir << " " << ig << " " << ib << "\n";
+            vec3 PixelColor = rayColor(R, World);
+            writeColor(std::cout, PixelColor);
         }
     }
+    std::clog << "\rDone.               \n";
 }

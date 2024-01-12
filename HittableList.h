@@ -21,15 +21,15 @@ public:
         Objects.push_back(Object);
     }
 
-    bool hit(const Ray& R, double TMin, double TMax, HitRecord& Rec) const override
+    bool hit(const Ray& R, Interval RayT, HitRecord& Rec) const override
     {
         HitRecord TempRec;
         bool HitAnything = false;
-        double ClosestSoFar = TMax;
+        double ClosestSoFar = RayT.Max;
 
         for (const auto& Object : Objects)
         {
-            if (Object->hit(R, TMin, ClosestSoFar, TempRec))
+            if (Object->hit(R, Interval(RayT.Min, ClosestSoFar), TempRec))
             {
                 HitAnything = true;
                 ClosestSoFar = TempRec.t;

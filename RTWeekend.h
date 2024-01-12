@@ -23,5 +23,6 @@ namespace RTWeekend
 // Common Headers
 #include "Ray.h"
 #include "vec3.h"
+#include "Interval.h"
 
 #endif

@@ -9,7 +9,7 @@ class Sphere : public Hittable
 public:
     Sphere(vec3 _Center, double _Radius) : m_Center(_Center), m_Radius(_Radius) {}
 
-    bool hit(const Ray& R, double TMin, double TMax, HitRecord& Rec) const override
+    bool hit(const Ray& R, Interval RayT, HitRecord& Rec) const override
     {
         // This is a quadratic equation
         vec3 OriginToCenter = R.Origin() - m_Center;
@@ -26,10 +26,10 @@ public:
 
         // Find the nearest root that lies in the acceptable range
         float Root = (-half_b - SqrtDiscriminant) / a;
-        if (Root <= TMin || Root >= TMax)
+        if (!RayT.surrounds(Root))
         {
             Root = (-half_b + SqrtDiscriminant) / a;
-            if (Root <= TMin || Root >= TMax)
+            if (!RayT.surrounds(Root))
                 return false;
         }
 

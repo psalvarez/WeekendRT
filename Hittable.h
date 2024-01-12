@@ -27,7 +27,8 @@ class Hittable
 public:
     virtual ~Hittable() = default;
 
-    virtual bool hit(const Ray& R, double TMin, double TMax, HitRecord& Rec) const = 0;
+    virtual bool hit(const Ray& R, Interval RayT, HitRecord& Rec) const = 0;
+
 };
 
 #endif

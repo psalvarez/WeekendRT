@@ -10,12 +10,12 @@
 vec3 rayColor(const Ray& R, const Hittable& World)
 {
     HitRecord Rec;
-    if (World.hit(R, 0, RTWeekend::k_Infinity, Rec))
+    if (World.hit(R, Interval(0, RTWeekend::k_Infinity), Rec))
         return 0.5 * (Rec.Normal + vec3(1, 1, 1));
 
     vec3 UnitDirection = UnitVector(R.Direction());
     float a = 0.5 * (UnitDirection.y() + 1.0);
-    return (1.0 - a)* vec3(1.0, 1.0, 1.0) + a * vec3(0.5, 0.7, 1.0);
+    return (1.0 - a) * vec3(1.0, 1.0, 1.0) + a * vec3(0.5, 0.7, 1.0);
 }
 
 // Run it in bash with: ./Debug/WeekendRT.exe > render.ppm

@@ -20,12 +20,14 @@ public:
             std::clog << "\rScanlines remaining " << (m_ImageHeight - j) << " " << std::flush;
             for (int i = 0; i < ImageWidth; ++i)
             {
-                vec3 PixelCenter = m_Pixel00Location + (i * m_PixelDeltaU) + (j * m_PixelDeltaV);
-                vec3 RayDirection = PixelCenter - m_CameraOrigin;
-                Ray R(m_CameraOrigin, RayDirection);
+                Color PixelColor(0, 0, 0);
+                for (int Sample = 0; Sample < SamplesPerPixel; ++Sample)
+                {
+                    Ray R = getRay(i, j);
+                    PixelColor += rayColor(R, World);
+                }
 
-                vec3 PixelColor = rayColor(R, World);
-                writeColor(std::cout, PixelColor);
+                writeColor(std::cout, PixelColor, SamplesPerPixel);
             }
         }
         std::clog << "\rDone.               \n";
@@ -34,6 +36,7 @@ public:
 
     float AspectRatio = 16.0 / 9.0;
     int ImageWidth = 400;
+    int SamplesPerPixel = 10;
 
 private:
     void initialize()
@@ -60,6 +63,28 @@ private:
         // Location of upper left pixel
         vec3 ViewportUpperLeft = m_CameraOrigin - vec3(0, 0, FocalLength) - ViewportU / 2 - ViewportV / 2;
         m_Pixel00Location = ViewportUpperLeft + 0.5 * (m_PixelDeltaU + m_PixelDeltaV);
+    }
+
+    // Get a randomly sampled camera ray for the pixel at location i,j.
+    Ray getRay(int i, int j) const
+    {
+        vec3 PixelCenter = m_Pixel00Location + (i * m_PixelDeltaU) + (j * m_PixelDeltaV);
+        vec3 PixelSample = PixelCenter + PixelSampleSquare();
+
+        vec3 RayOrigin = m_CameraOrigin;
+        vec3 RayDirection = PixelSample - RayOrigin;
+
+        return Ray(RayOrigin, RayDirection);
+    }
+
+    // Note: a pixel is not a little square, but a point
+    // Returns a random point in the square surrounding a pixel at the origin
+    vec3 PixelSampleSquare() const
+    {
+        double Px = -0.5 + RTWeekend::randomDouble();
+        double Py = -0.5 + RTWeekend::randomDouble();
+
+        return (Px * m_PixelDeltaU) + (Py * m_PixelDeltaV);
     }
 
     Color rayColor(const Ray& R, const Hittable& World)

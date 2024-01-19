@@ -4,6 +4,7 @@
 #include <cmath>
 #include <limits>
 #include <memory>
+#include <cstdlib>
 
 namespace RTWeekend
 {
@@ -18,6 +19,17 @@ namespace RTWeekend
         return Degrees * k_Pi / 180.0;
     }
 
+    // Returns a random real in [0,1)
+    inline double randomDouble()
+    {
+        return rand() / (RAND_MAX + 1.0);
+    }
+
+    // Returns a random real in [min,max)
+    inline double randomDouble(double min, double max)
+    {
+        return min + (max - min) * randomDouble();
+    }
 }
 
 // Common Headers

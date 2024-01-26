@@ -94,7 +94,7 @@ private:
         if (Depth <= 0)
             return Color(0, 0, 0);
 
-        if (World.hit(R, Interval(0, RTWeekend::k_Infinity), Rec))
+        if (World.hit(R, Interval(0.001, RTWeekend::k_Infinity), Rec))
         {
             vec3 Direction = randomOnHemisphere(Rec.Normal);
             return 0.5 * rayColor(Ray(Rec.Point, Direction), Depth - 1, World);

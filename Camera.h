@@ -24,7 +24,7 @@ public:
                 for (int Sample = 0; Sample < SamplesPerPixel; ++Sample)
                 {
                     Ray R = getRay(i, j);
-                    PixelColor += rayColor(R, World);
+                    PixelColor += rayColor(R, MaxDepth, World);
                 }
 
                 writeColor(std::cout, PixelColor, SamplesPerPixel);
@@ -37,6 +37,7 @@ public:
     float AspectRatio = 16.0 / 9.0;
     int ImageWidth = 400;
     int SamplesPerPixel = 10;
+    int MaxDepth = 10; // Max number of ray bounces into scene
 
 private:
     void initialize()
@@ -87,18 +88,21 @@ private:
         return (Px * m_PixelDeltaU) + (Py * m_PixelDeltaV);
     }
 
-    Color rayColor(const Ray& R, const Hittable& World)
+    Color rayColor(const Ray& R, int Depth, const Hittable& World)
     {
         HitRecord Rec;
+        if (Depth <= 0)
+            return Color(0, 0, 0);
+
         if (World.hit(R, Interval(0, RTWeekend::k_Infinity), Rec))
         {
             vec3 Direction = randomOnHemisphere(Rec.Normal);
-            return 0.5 * rayColor(Ray(Rec.Point, Direction), World);
+            return 0.5 * rayColor(Ray(Rec.Point, Direction), Depth - 1, World);
         }
 
         vec3 UnitDirection = UnitVector(R.Direction());
         float a = 0.5 * (UnitDirection.y() + 1.0);
-        return (1.0 - a) * vec3(1.0, 1.0, 1.0) + a * vec3(0.5, 0.7, 1.0);
+        return (1.0 - a) * Color(1.0, 1.0, 1.0) + a * Color(0.5, 0.7, 1.0);
     }
 
     int m_ImageHeight;

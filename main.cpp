@@ -18,6 +18,7 @@ int main()
     Cam.AspectRatio = 16.0 / 9.0;
     Cam.ImageWidth = 400;
     Cam.SamplesPerPixel = 100;
+    Cam.MaxDepth = 50;
 
     Cam.render(World);
 }

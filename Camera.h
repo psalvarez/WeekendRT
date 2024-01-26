@@ -91,7 +91,10 @@ private:
     {
         HitRecord Rec;
         if (World.hit(R, Interval(0, RTWeekend::k_Infinity), Rec))
-            return 0.5 * (Rec.Normal + vec3(1, 1, 1));
+        {
+            vec3 Direction = randomOnHemisphere(Rec.Normal);
+            return 0.5 * rayColor(Ray(Rec.Point, Direction), World);
+        }
 
         vec3 UnitDirection = UnitVector(R.Direction());
         float a = 0.5 * (UnitDirection.y() + 1.0);

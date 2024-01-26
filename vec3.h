@@ -1,7 +1,10 @@
 #pragma once
+
 #include <math.h>
 #include <stdlib.h>
 #include <iostream>
+
+#include "RTWeekend.h"
 
 class vec3
 {
@@ -38,6 +41,16 @@ public:
     inline float squaredLength() const
     {
         return E[0] * E[0] + E[1] * E[1] + E[2] * E[2];
+    }
+
+    static vec3 random()
+    {
+        return vec3(RTWeekend::randomDouble(), RTWeekend::randomDouble(), RTWeekend::randomDouble());
+    }
+
+    static vec3 random(double Min, double Max)
+    {
+        return vec3(RTWeekend::randomDouble(Min, Max), RTWeekend::randomDouble(Min, Max), RTWeekend::randomDouble(Min, Max));
     }
 
     inline void makeUnitVector();
@@ -159,4 +172,29 @@ inline vec3& vec3::operator/=(const float K)
 inline vec3 UnitVector(vec3 V)
 {
     return V / V.length();
+}
+
+// Rejection method: generate random vectors in the unit cube until 
+inline vec3 randomInUnitSphere()
+{
+    while (true)
+    {
+        vec3 P = vec3::random(-1, 1);
+        if (P.squaredLength() < 1)
+            return P;
+    }
+}
+
+inline vec3 randomUnitVector()
+{
+    return UnitVector(randomInUnitSphere());
+}
+
+inline vec3 randomOnHemisphere(const vec3& Normal)
+{
+    vec3 OnUnitSphere = randomUnitVector();
+    if (dot(OnUnitSphere, Normal) > 0.0)
+        return OnUnitSphere;
+    else
+        return -OnUnitSphere;
 }

@@ -4,3 +4,4 @@ Debug/
 *.vcxproj.*
 *.sln
 render.ppm
+renders/

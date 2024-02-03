@@ -1,6 +1,6 @@
-#pragma once
-#ifndef RAY
-#define RAY
+#ifndef RAY_H
+#define RAY_H
+
 #include "vec3.h"
 
 class Ray

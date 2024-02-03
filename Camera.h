@@ -5,6 +5,7 @@
 
 #include "Color.h"
 #include "Hittable.h"
+#include "Material.h"
 
 #include <iostream>
 
@@ -96,8 +97,12 @@ private:
 
         if (World.hit(R, Interval(0.001, RTWeekend::k_Infinity), Rec))
         {
-            vec3 Direction = Rec.Normal + randomUnitVector();// randomOnHemisphere(Rec.Normal);
-            return 0.5 * rayColor(Ray(Rec.Point, Direction), Depth - 1, World);
+            Ray Scattered;
+            Color Attenuation;
+            if (Rec.Mat->scatter(R, Rec, Attenuation, Scattered))
+                return Attenuation * rayColor(Scattered, Depth - 1, World);
+
+            return Color(0, 0, 0);
         }
 
         vec3 UnitDirection = UnitVector(R.Direction());

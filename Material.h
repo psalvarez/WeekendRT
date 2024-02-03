@@ -1,0 +1,56 @@
+#ifndef MATERIAL_H
+#define MATERIAL_H
+
+#include "RTWeekend.h"
+
+class HitRecord;
+
+class Material
+{
+public:
+    virtual ~Material() = default;
+
+    virtual bool scatter(const Ray& RIn, const HitRecord& Rec, Color& Attenuation, Ray& Scattered) const = 0;
+};
+
+class Lambertian : public Material
+{
+public:
+    Lambertian(const Color& _Albedo) : m_Albedo(_Albedo) {}
+
+    bool scatter(const Ray& RIn, const HitRecord& Rec, Color& Attenuation, Ray& Scattered) const override
+    {
+        vec3 ScatterDirection = Rec.Normal + randomUnitVector();
+
+        // Catch zero scatter direction
+        if (ScatterDirection.nearZero())
+            ScatterDirection = Rec.Normal;
+
+        Scattered = Ray(Rec.Point, ScatterDirection);
+        Attenuation = m_Albedo;
+        return true;
+    }
+
+private:
+    Color m_Albedo;
+};
+
+class Metal : public Material
+{
+public:
+    Metal(const Color& Albedo)  : m_Albedo(Albedo) {}
+
+    bool scatter(const Ray& RIn, const HitRecord& Rec, Color& Attenuation, Ray& Scattered) const override
+    {
+        vec3 Reflected = reflect(UnitVector(RIn.Direction()), Rec.Normal);
+        Scattered = Ray(Rec.Point, Reflected);
+        Attenuation = m_Albedo;
+
+        return true;
+    }
+
+private:
+    Color m_Albedo;
+};
+
+#endif // !MATERIAL_H

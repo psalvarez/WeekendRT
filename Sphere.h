@@ -7,7 +7,7 @@
 class Sphere : public Hittable
 {
 public:
-    Sphere(vec3 _Center, double _Radius) : m_Center(_Center), m_Radius(_Radius) {}
+    Sphere(vec3 _Center, double _Radius, std::shared_ptr<Material> _Material) : m_Center(_Center), m_Radius(_Radius), m_Material(_Material) {}
 
     bool hit(const Ray& R, Interval RayT, HitRecord& Rec) const override
     {
@@ -37,6 +37,7 @@ public:
         Rec.Point = R.At(Rec.t);
         vec3 OutwardNormal = (Rec.Point - m_Center) / m_Radius;
         Rec.setFaceNormal(R, OutwardNormal);
+        Rec.Mat = m_Material;
 
         // This is the closest hit
         return  true;
@@ -45,6 +46,7 @@ public:
 private:
     vec3 m_Center;
     double m_Radius;
+    std::shared_ptr<Material> m_Material;
 };
 
 #endif

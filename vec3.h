@@ -1,4 +1,5 @@
-#pragma once
+#ifndef VEC3_H
+#define VEC3_H
 
 #include <math.h>
 #include <stdlib.h>
@@ -41,6 +42,13 @@ public:
     inline float squaredLength() const
     {
         return E[0] * E[0] + E[1] * E[1] + E[2] * E[2];
+    }
+
+    // Return true if the vector is close to zero in all dimensions
+    bool nearZero() const
+    {
+        float S = 1e-8;
+        return (fabs(E[0]) < S) && (fabs(E[1]) < S) && (fabs(E[2]) < S);
     }
 
     static vec3 random()
@@ -198,3 +206,10 @@ inline vec3 randomOnHemisphere(const vec3& Normal)
     else
         return -OnUnitSphere;
 }
+
+vec3 reflect(const vec3& Incident, const vec3& Normal)
+{
+    return Incident - 2 * dot(Incident, Normal) * Normal;
+}
+
+#endif

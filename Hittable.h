@@ -1,13 +1,16 @@
 #ifndef HITTABLE_H
 #define HITTABLE_H
 
-#include "Ray.h"
+#include "RTWeekend.h"
+
+class Material;
 
 class HitRecord
 {
 public:
     vec3 Point;
     vec3 Normal;
+    std::shared_ptr<Material> Mat;
     double t;
     // Whether the "outwardNormal" was facing for or against the ray
     bool FrontFace;

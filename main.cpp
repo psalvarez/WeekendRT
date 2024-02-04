@@ -16,9 +16,9 @@ int main()
 
     // Materials
     std::shared_ptr<Lambertian> GroundMat = std::make_shared<Lambertian>(Color(0.8, 0.8, 0.0));
-    std::shared_ptr<Lambertian> CenterMat = std::make_shared<Lambertian>(Color(0.7, 0.3, 0.3));
-    std::shared_ptr<Metal>      LeftMat   = std::make_shared<Metal>(Color(0.8, 0.8, 0.8));
-    std::shared_ptr<Metal>      RightMat  = std::make_shared<Metal>(Color(0.8, 0.6, 0.2));
+    std::shared_ptr<Dielectric> CenterMat = std::make_shared<Dielectric>(1.5);
+    std::shared_ptr<Dielectric> LeftMat   = std::make_shared<Dielectric>(1.5);
+    std::shared_ptr<Metal>      RightMat  = std::make_shared<Metal>(Color(0.8, 0.6, 0.2), 0.3);
 
     // Assets
     World.add(std::make_shared<Sphere>(vec3( 0.0, -100.5, -1.0), 100.0, GroundMat));

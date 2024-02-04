@@ -207,9 +207,18 @@ inline vec3 randomOnHemisphere(const vec3& Normal)
         return -OnUnitSphere;
 }
 
-vec3 reflect(const vec3& Incident, const vec3& Normal)
+inline vec3 reflect(const vec3& Incident, const vec3& Normal)
 {
     return Incident - 2 * dot(Incident, Normal) * Normal;
+}
+
+inline vec3 refract(const vec3& Incident, const vec3& Normal, double EtaIOverEtaR)
+{
+    double CosTheta = fmin(dot(-Incident, Normal), 1.);
+    vec3 ROutPerp = EtaIOverEtaR * (Incident + CosTheta * Normal);
+    vec3 ROutParallel = -sqrt(fabs(1. - ROutPerp.squaredLength())) * Normal;
+
+    return ROutParallel + ROutPerp;
 }
 
 #endif

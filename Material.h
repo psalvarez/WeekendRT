@@ -54,4 +54,25 @@ private:
     double m_Fuzz;
 };
 
+class Dielectric : public Material
+{
+public:
+    Dielectric(double RefractionIdx) : m_RefractionIdx(RefractionIdx) {}
+
+    bool scatter(const Ray& RIn, const HitRecord& Rec, Color& Attenuation, Ray& Scattered) const override
+    {
+        Attenuation = Color(1.0, 1.0, 1.0);
+        double RefractionRatio = Rec.FrontFace ? (1. / m_RefractionIdx) : m_RefractionIdx;
+
+        vec3 UnitDirection = UnitVector(RIn.Direction());
+        vec3 Refracted = refract(UnitDirection, Rec.Normal, RefractionRatio);
+
+        Scattered = Ray(Rec.Point, Refracted);
+        return true;
+    }
+
+private:
+    double m_RefractionIdx;
+};
+
 #endif // !MATERIAL_H

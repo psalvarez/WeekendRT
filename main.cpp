@@ -16,7 +16,7 @@ int main()
 
     // Materials
     std::shared_ptr<Lambertian> GroundMat = std::make_shared<Lambertian>(Color(0.8, 0.8, 0.0));
-    std::shared_ptr<Dielectric> CenterMat = std::make_shared<Dielectric>(1.5);
+    std::shared_ptr<Lambertian> CenterMat = std::make_shared<Lambertian>(Color(0.1, 0.2, 0.5));
     std::shared_ptr<Dielectric> LeftMat   = std::make_shared<Dielectric>(1.5);
     std::shared_ptr<Metal>      RightMat  = std::make_shared<Metal>(Color(0.8, 0.6, 0.2), 0.3);
 

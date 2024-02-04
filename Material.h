@@ -65,9 +65,18 @@ public:
         double RefractionRatio = Rec.FrontFace ? (1. / m_RefractionIdx) : m_RefractionIdx;
 
         vec3 UnitDirection = UnitVector(RIn.Direction());
-        vec3 Refracted = refract(UnitDirection, Rec.Normal, RefractionRatio);
+        double CosTheta = fmin(dot(-UnitDirection, Rec.Normal), 1.);
+        double SinTheta = sqrt(1.0 - CosTheta * CosTheta);
 
-        Scattered = Ray(Rec.Point, Refracted);
+        bool CannotRefract = RefractionRatio * SinTheta > 1.0;
+        vec3 NewDir;
+
+        if (CannotRefract)
+            NewDir = reflect(UnitDirection, Rec.Normal);
+        else
+            NewDir = refract(UnitDirection, Rec.Normal, RefractionRatio);
+
+        Scattered = Ray(Rec.Point, NewDir);
         return true;
     }
 

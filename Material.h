@@ -38,12 +38,12 @@ private:
 class Metal : public Material
 {
 public:
-    Metal(const Color& Albedo)  : m_Albedo(Albedo) {}
+    Metal(const Color& Albedo, double Fuzz)  : m_Albedo(Albedo), m_Fuzz(Fuzz < 1 ? Fuzz : 1) {}
 
     bool scatter(const Ray& RIn, const HitRecord& Rec, Color& Attenuation, Ray& Scattered) const override
     {
         vec3 Reflected = reflect(UnitVector(RIn.Direction()), Rec.Normal);
-        Scattered = Ray(Rec.Point, Reflected);
+        Scattered = Ray(Rec.Point, Reflected + m_Fuzz * randomUnitVector());
         Attenuation = m_Albedo;
 
         return true;
@@ -51,6 +51,7 @@ public:
 
 private:
     Color m_Albedo;
+    double m_Fuzz;
 };
 
 #endif // !MATERIAL_H

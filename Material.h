@@ -71,7 +71,7 @@ public:
         bool CannotRefract = RefractionRatio * SinTheta > 1.0;
         vec3 NewDir;
 
-        if (CannotRefract)
+        if (CannotRefract || (reflectance(CosTheta, RefractionRatio) > RTWeekend::randomDouble()))
             NewDir = reflect(UnitDirection, Rec.Normal);
         else
             NewDir = refract(UnitDirection, Rec.Normal, RefractionRatio);
@@ -82,6 +82,15 @@ public:
 
 private:
     double m_RefractionIdx;
+
+    static double reflectance(double Cos, double RefractionRatio)
+    {
+        // Schlick#s arpproximation for reflectance
+        double R0 = (1 - RefractionRatio) / (1 + RefractionRatio);
+        R0 = R0 * R0;
+
+        return  R0 + (1 - R0) * pow((1 - Cos), 5);
+    }
 };
 
 #endif // !MATERIAL_H

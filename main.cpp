@@ -23,7 +23,11 @@ int main()
     // Assets
     World.add(std::make_shared<Sphere>(vec3( 0.0, -100.5, -1.0), 100.0, GroundMat));
     World.add(std::make_shared<Sphere>(vec3( 0.0,    0.0, -1.0),   0.5, CenterMat));
+    // The next two make a single hollow glass sphere. Uncomment the first to fill it with a matte
     World.add(std::make_shared<Sphere>(vec3(-1.0,    0.0, -1.0),   0.5, LeftMat));
+    World.add(std::make_shared<Sphere>(vec3(-1.0,    0.0, -1.0),  -0.4, LeftMat));
+    //World.add(std::make_shared<Sphere>(vec3(-1.0,    0.0, -1.0),  0.38, CenterMat));
+
     World.add(std::make_shared<Sphere>(vec3( 1.0,    0.0, -1.0),   0.5, RightMat));
 
     Camera Cam;

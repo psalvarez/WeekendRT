@@ -123,8 +123,8 @@ inline vec3 cross(const vec3& V1, const vec3& V2)
 {
     return vec3(
         (V1.E[1] * V2.E[2] - V1.E[2] * V2.E[1]),
-        (-V1.E[0] * V2.E[2] - V1.E[2] * V2.E[0]),
-        (V1.E[0] * V2.E[1] - V1.E[2] * V2.E[0])
+        (V1.E[2] * V2.E[0] - V1.E[0] * V2.E[2]),
+        (V1.E[0] * V2.E[1] - V1.E[1] * V2.E[0])
     );
 }
 

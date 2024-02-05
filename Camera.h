@@ -40,6 +40,11 @@ public:
     int SamplesPerPixel = 10;
     int MaxDepth = 10; // Max number of ray bounces into scene
 
+    double VFov = 90; // Vertical view angle (field of view) in degrees.
+    vec3 LookFrom = vec3(0, 0, 0);
+    vec3 LookAt = vec3(0, 0, -1);
+    vec3 VUp = vec3(0, 1, 0);
+
 private:
     void initialize()
     {
@@ -47,23 +52,31 @@ private:
         m_ImageHeight = static_cast<int>(ImageWidth / AspectRatio);
         m_ImageHeight = m_ImageHeight < 1 ? 1 : m_ImageHeight;
 
-        float ViewportHeight = 2.0;
+        // The point in 3D where the eye (camera center) is
+        m_CameraOrigin = LookFrom;
+
+        // Viewport diemensions
+        float FocalLength = (LookFrom - LookAt).length();
+        double ViewAngle = RTWeekend::degreesToRadians(VFov);
+        double H = tan(ViewAngle / 2);
+        float ViewportHeight = 2.0 * H * FocalLength;
         float ViewportWidth = ViewportHeight * (static_cast<float>(ImageWidth) / m_ImageHeight);
 
-        float FocalLength = 1.0;
+        // Calculate camera's local coordinates
+        m_W = UnitVector(LookFrom - LookAt);
+        m_U = UnitVector(cross(VUp, m_W));
+        m_V = cross(m_W, m_U);
+        //m_V = cross(m_U, m_W);
 
         // The vectors that represent the viewport dimensions (Left to Right, Top to Bottom)
-        vec3 ViewportU = vec3(ViewportWidth, 0, 0);
-        vec3 ViewportV = vec3(0, -ViewportHeight, 0);
+        vec3 ViewportU = ViewportWidth * m_U;
+        vec3 ViewportV = ViewportHeight * -m_V;
 
         m_PixelDeltaU = ViewportU / ImageWidth;
         m_PixelDeltaV = ViewportV / m_ImageHeight;
 
-        // The point in 3D where the eye (camera center) is
-        m_CameraOrigin = vec3(0.0, 0.0, 0.0);
-
         // Location of upper left pixel
-        vec3 ViewportUpperLeft = m_CameraOrigin - vec3(0, 0, FocalLength) - ViewportU / 2 - ViewportV / 2;
+        vec3 ViewportUpperLeft = m_CameraOrigin - (FocalLength * m_W) - ViewportU / 2 - ViewportV / 2;
         m_Pixel00Location = ViewportUpperLeft + 0.5 * (m_PixelDeltaU + m_PixelDeltaV);
     }
 
@@ -115,6 +128,7 @@ private:
     vec3 m_Pixel00Location;
     vec3 m_PixelDeltaU;
     vec3 m_PixelDeltaV;
+    vec3 m_U, m_V, m_W;
 };
 
 #endif

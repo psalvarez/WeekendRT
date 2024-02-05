@@ -23,11 +23,10 @@ int main()
     // Assets
     World.add(std::make_shared<Sphere>(vec3( 0.0, -100.5, -1.0), 100.0, GroundMat));
     World.add(std::make_shared<Sphere>(vec3( 0.0,    0.0, -1.0),   0.5, CenterMat));
-    // The next two make a single hollow glass sphere. Uncomment the first to fill it with a matte
+    // The next two make a single hollow glass sphere. Uncomment the third to fill it with a matte
     World.add(std::make_shared<Sphere>(vec3(-1.0,    0.0, -1.0),   0.5, LeftMat));
     World.add(std::make_shared<Sphere>(vec3(-1.0,    0.0, -1.0),  -0.4, LeftMat));
     //World.add(std::make_shared<Sphere>(vec3(-1.0,    0.0, -1.0),  0.38, CenterMat));
-
     World.add(std::make_shared<Sphere>(vec3( 1.0,    0.0, -1.0),   0.5, RightMat));
 
     Camera Cam;
@@ -35,6 +34,11 @@ int main()
     Cam.ImageWidth = 400;
     Cam.SamplesPerPixel = 100;
     Cam.MaxDepth = 50;
+
+    Cam.VFov = 90;
+    Cam.LookFrom = vec3(-2, 2, 1);
+    Cam.LookAt = vec3(0, 0, -1);
+    Cam.VUp = vec3(0, 1, 0);
 
     Cam.render(World);
 }

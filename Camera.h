@@ -45,6 +45,9 @@ public:
     vec3 LookAt = vec3(0, 0, -1);
     vec3 VUp = vec3(0, 1, 0);
 
+    double DefocusAngle = 0; // Variation angle of rays through each pixel
+    double FocusDist = 10; // Distance from camera LookFrom point to plane of perfect focus
+
 private:
     void initialize()
     {
@@ -56,10 +59,9 @@ private:
         m_CameraOrigin = LookFrom;
 
         // Viewport diemensions
-        float FocalLength = (LookFrom - LookAt).length();
         double ViewAngle = RTWeekend::degreesToRadians(VFov);
         double H = tan(ViewAngle / 2);
-        float ViewportHeight = 2.0 * H * FocalLength;
+        float ViewportHeight = 2.0 * H * FocusDist;
         float ViewportWidth = ViewportHeight * (static_cast<float>(ImageWidth) / m_ImageHeight);
 
         // Calculate camera's local coordinates
@@ -76,17 +78,22 @@ private:
         m_PixelDeltaV = ViewportV / m_ImageHeight;
 
         // Location of upper left pixel
-        vec3 ViewportUpperLeft = m_CameraOrigin - (FocalLength * m_W) - ViewportU / 2 - ViewportV / 2;
+        vec3 ViewportUpperLeft = m_CameraOrigin - (FocusDist * m_W) - ViewportU / 2 - ViewportV / 2;
         m_Pixel00Location = ViewportUpperLeft + 0.5 * (m_PixelDeltaU + m_PixelDeltaV);
+
+        // Calculate camera defocus disk basis vectors
+        double DefocusRadius = FocusDist * tan(RTWeekend::degreesToRadians(DefocusAngle / 2));
+        m_DefocusDiskU = DefocusRadius * m_U;
+        m_DefocusDiskV = DefocusRadius * m_V;
     }
 
-    // Get a randomly sampled camera ray for the pixel at location i,j.
+    // Get a randomly sampled camera ray for the pixel at location i,j, originiating from defocus disk
     Ray getRay(int i, int j) const
     {
         vec3 PixelCenter = m_Pixel00Location + (i * m_PixelDeltaU) + (j * m_PixelDeltaV);
         vec3 PixelSample = PixelCenter + PixelSampleSquare();
 
-        vec3 RayOrigin = m_CameraOrigin;
+        vec3 RayOrigin = (DefocusAngle <= 0) ? m_CameraOrigin : defocusDiskSample();
         vec3 RayDirection = PixelSample - RayOrigin;
 
         return Ray(RayOrigin, RayDirection);
@@ -100,6 +107,13 @@ private:
         double Py = -0.5 + RTWeekend::randomDouble();
 
         return (Px * m_PixelDeltaU) + (Py * m_PixelDeltaV);
+    }
+
+    // Returns a random point in the camera defocus disk
+    vec3 defocusDiskSample() const
+    {
+        vec3 P = randomInUnitDisk();
+        return m_CameraOrigin + (P[0] * m_DefocusDiskU) + (P[1] * m_DefocusDiskV);
     }
 
     Color rayColor(const Ray& R, int Depth, const Hittable& World)
@@ -129,6 +143,8 @@ private:
     vec3 m_PixelDeltaU;
     vec3 m_PixelDeltaV;
     vec3 m_U, m_V, m_W;
+    vec3 m_DefocusDiskU; // Defocus disk horizontal radius
+    vec3 m_DefocusDiskV; // Defocus disk vertical radius
 };
 
 #endif

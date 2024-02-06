@@ -35,10 +35,13 @@ int main()
     Cam.SamplesPerPixel = 100;
     Cam.MaxDepth = 50;
 
-    Cam.VFov = 90;
+    Cam.VFov = 20;
     Cam.LookFrom = vec3(-2, 2, 1);
     Cam.LookAt = vec3(0, 0, -1);
     Cam.VUp = vec3(0, 1, 0);
+
+    Cam.DefocusAngle = 10.0;
+    Cam.FocusDist = 3.4;
 
     Cam.render(World);
 }

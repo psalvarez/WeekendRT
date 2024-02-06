@@ -193,6 +193,16 @@ inline vec3 randomInUnitSphere()
     }
 }
 
+inline vec3 randomInUnitDisk()
+{
+    while (true)
+    {
+        vec3 P = vec3(RTWeekend::randomDouble(-1, 1), RTWeekend::randomDouble(-1, 1), 0);
+        if (P.squaredLength() < 1)
+            return P;
+    }
+}
+
 inline vec3 randomUnitVector()
 {
     return UnitVector(randomInUnitSphere());
